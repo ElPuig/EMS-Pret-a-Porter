@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#970a2c">
+  <meta name="description" content="EMS Prêt-à-Porter. La mateixa aplicació. Una altra elegància. Una sola colección UserCSS para vestir el EMS sin modificar su funcionamiento.">
+  <title>EMS Prêt-à-Porter — La mateixa aplicació. Una altra elegància.</title>
+  <style>
+    :root { color-scheme: light; --wine: #970a2c; --wine-dark: #6f071f; --ink: #272328; --muted: #736b70; --cream: #f9f5ef; --paper: #fffdf9; --line: #e9ded7; --gold: #b68b59; --shadow: 0 18px 54px rgba(44,22,24,.08); }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; color: var(--ink); background: var(--cream); font: 16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .shell { width: min(1120px, calc(100% - 44px)); margin: auto; }
+    .masthead { position: relative; overflow: hidden; background: var(--wine); color: white; }
+    .masthead::before { content: ""; position: absolute; inset: 0; opacity: .22; background-image: repeating-linear-gradient(115deg, transparent 0 36px, rgba(255,255,255,.08) 37px, transparent 38px 90px), radial-gradient(ellipse at 78% 14%,#f2bcb6 0,transparent 48%); pointer-events: none; }
+    .topbar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.22); }
+    .brand { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; font-weight: 800; text-decoration: none; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 22px; }
+    .topnav a { font-size: 12px; text-transform: uppercase; letter-spacing: .13em; text-decoration: none; opacity: .85; }
+    .topnav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+    .hero { position: relative; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 30px; padding: 34px 0 46px; }
+    .eyebrow { margin: 0 0 12px; color: #e8cbb9; font-size: 12px; font-weight: 750; letter-spacing: .23em; text-transform: uppercase; }
+    h1, h2, h3, .display, .edition { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+    h1 { margin: 0; font-size: clamp(48px, 5.7vw, 76px); line-height: .98; letter-spacing: -.065em; }
+    h1 span { display: block; font-style: italic; font-size: .75em; letter-spacing: -.045em; margin-top: 3px; }
+    .hero-sub { max-width: 590px; margin: 16px 0 12px; font-family: Georgia,serif; font-style: italic; font-size: clamp(21px,2.6vw,29px); color: #ffe9e5; }
+    .hero-description { max-width: 520px; margin: 0 0 20px; color: #f4dce0; line-height: 1.75; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 48px; padding: 12px 21px; border: 1px solid transparent; border-radius: 3px; text-decoration: none; font-size: 12px; line-height: 1.35; font-weight: 800; letter-spacing: .075em; text-transform: uppercase; transition: transform .15s,background .15s,box-shadow .15s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-cream { color: var(--wine); background: #fff5e9; }
+    .btn-cream:hover { background: white; box-shadow: 0 9px 20px rgba(0,0,0,.1); }
+    .btn-wine { color: white; background: var(--wine); }
+    .btn-wine:hover { background: var(--wine-dark); }
+    .btn-outline { border-color: var(--line); color: var(--wine); background: transparent; }
+    .btn-outline:hover { background: #f9f0ed; }
+    .seal-wrap { display: grid; place-items: center; }
+    .seal { display: flex; align-items: center; justify-content: center; flex-direction: column; width: min(235px,100%); aspect-ratio: 1; border: 1px solid rgba(255,234,219,.7); border-radius: 50%; outline: 1px solid rgba(255,234,219,.4); outline-offset: 12px; transform: rotate(-11deg); text-align: center; }
+    .seal .needle { font-family: Georgia,serif; font-size: 34px; line-height: 1; margin-bottom: 5px; }
+    .seal .small { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; }
+    .seal .big { margin: 8px 0; font: italic 32px Georgia,serif; }
+    .seal .bottom { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+    .ribbon { margin-top: -1px; border-bottom: 1px solid var(--line); background: #f3e9df; }
+    .ribbon-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 11px 0; color: #756057; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .17em; }
+    section { scroll-margin-top: 24px; }
+    .section { padding: 92px 0; }
+    .section-label { margin: 0 0 12px; color: var(--wine); font-size: 11px; font-weight: 850; letter-spacing: .22em; text-transform: uppercase; }
+    h2 { margin: 0 0 16px; font-size: clamp(37px,4.7vw,62px); line-height: 1.1; letter-spacing: -.05em; }
+    .lead { margin: 0; max-width: 730px; color: var(--muted); font-size: 17px; }
+    .collection-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; margin-top: 42px; max-width: 940px; }
+    .collection { display: grid; grid-template-columns: minmax(220px,.78fr) minmax(0,1.22fr); min-width: 0; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .collection-art { position: relative; display: grid; place-items: center; min-height: 310px; overflow: hidden; background: #eee0dc; }
+    .collection-art.app { background: linear-gradient(135deg,#f1e1e4,#faf1e9); }
+    .collection-art::before, .collection-art::after { content: ""; position: absolute; width: 230px; height: 230px; border: 1px solid rgba(151,10,44,.14); border-radius: 50%; }
+    .collection-art::before { transform: translate(-95px,55px); }
+    .collection-art::after { transform: translate(118px,-50px); }
+    .collection-symbol { z-index: 1; color: var(--wine); font: italic 88px Georgia,serif; line-height: 1; }
+    .collection-body { padding: 40px; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+    .edition { color: var(--gold); font-style: italic; font-size: 17px; }
+    h3 { margin: 8px 0 12px; font-size: 35px; line-height: 1.12; letter-spacing: -.04em; }
+    .collection p { color: var(--muted); margin: 0 0 28px; max-width: 490px; }
+    .collection .btn { align-self: flex-start; margin-top: auto; }
+    .filename { margin-top: 20px; color: #867d7b; font: 12px ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .how { padding: 60px 0; background: #fffdf9; border-block: 1px solid var(--line); }
+    .store-links { display: flex; flex-wrap: wrap; gap: 9px; }
+    .store-links a { padding: 8px 11px; border: 1px solid #e2d2cc; border-radius: 4px; color: var(--wine); font-size: 12px; font-weight: 700; text-decoration: none; }
+    .store-links a:hover { background: #f8edf0; }
+    .step-number { color: var(--gold); font: italic 39px Georgia,serif; }
+    .quick-intro { max-width: 720px; }
+    .quick-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin-top: 28px; }
+    .quick-step { padding: 26px 23px; border: 1px solid #e6d9d2; border-radius: 8px; background: white; box-shadow: 0 7px 23px rgba(44,22,24,.04); }
+    .quick-step .step-number { display:block; margin-bottom: 10px; }
+    .quick-step h3 { margin: 0 0 10px; font: 700 18px/1.35 system-ui,sans-serif; letter-spacing: 0; }
+    .quick-step p { margin: 0 0 20px; font-size: 14px; color:var(--muted); }
+    .quick-step .btn { min-height:42px; padding:10px 13px; font-size: 11px; }
+    .quick-step strong { color:var(--wine); }
+    .quick-step .store-links { margin-top: 16px; }
+    .quick-step .store-links a { background:#faf5f0; }
+    .quick-step-accent { border-top: 4px solid var(--wine); padding-top: 23px; }
+    .note { margin-top: 35px; padding: 17px 20px; border-left: 3px solid var(--wine); background: #faf4f2; font-size: 14px; color: #655960; }
+    .manifesto { display: grid; grid-template-columns: .86fr 1.14fr; gap: 65px; align-items: start; }
+    .manifesto p { margin: 0 0 18px; color: var(--muted); }
+    .manifesto blockquote { margin: 24px 0; padding-left: 22px; border-left: 3px solid var(--wine); color: var(--wine); font: italic 28px/1.35 Georgia,serif; }
+    .principles { display: grid; gap: 13px; }
+    .principle { display: flex; gap: 15px; padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+    .principle b { color: var(--wine); min-width: 85px; }
+    .principle span { color: var(--muted); }
+    footer { padding: 40px 0; color: #f3dbe0; background: #311c25; }
+    .footer-line { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-title { color: white; font: italic 27px Georgia,serif; }
+    footer p { margin: 8px 0 0; font-size: 13px; }
+    footer a { text-decoration-color: #b78491; text-underline-offset: 3px; }
+    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; padding: 30px 0 44px; } .seal-wrap { display: none; } .manifesto { grid-template-columns: 1fr; gap: 25px; } .quick-steps { grid-template-columns: 1fr; gap: 16px; } .collection { grid-template-columns: 1fr; } .collection-art { min-height: 190px; } }
+    @media (max-width: 620px) { .shell { width: min(100% - 30px,1120px); } .topbar { align-items: flex-start; flex-direction: column; gap: 14px; } .topnav { gap: 15px; } h1 { font-size: clamp(45px,11vw,62px); } .hero { padding: 30px 0 40px; } .section { padding: 64px 0; } .collection-grid { grid-template-columns: 1fr; } .collection-art { min-height: 170px; } .collection-symbol { font-size: 69px; } .ribbon-inner { gap: 9px; font-size: 10px; } .collection-body { padding: 24px; } .how { padding: 65px 0; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="masthead" id="inicio">
+    <div class="shell">
+      <div class="topbar">
+        <a class="brand" href="#inicio">Maison EMS · Est. 2026</a>
+        <nav class="topnav" aria-label="Navegación principal">
+          <a href="#instalacion">Installation rapide</a>
+          
+          <a href="#maison">La Philosophie</a>
+        </nav>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Collection automne–hiver · Puig Castellar</p>
+          <h1>EMS <span>Prêt-à-Porter</span></h1>
+          <p class="hero-sub">La mateixa aplicació. Una altra elegància.</p>
+          <p class="hero-description">Una colección de alta costura para vestir el EMS sin alterar su funcionamiento. Porque hasta el software de gestión educativa merece elegancia.</p>
+          
+        </div>
+        <div class="seal-wrap" aria-hidden="true"><div class="seal"><span class="small">Maison de style</span><span class="needle">✳</span><span class="big">EMS</span><span class="bottom">100% CSS · 0% drama</span></div></div>
+      </div>
+    </div>
+  </header>
+  <div class="ribbon"><div class="shell ribbon-inner"><span>Una colección para realzar</span><span>Sin tocar la lógica</span><span>Prêt-à-Porter</span></div></div>
+  <main>
+    <section class="how" id="instalacion" aria-labelledby="how-title">
+      <div class="shell">
+        <p class="section-label">01 / L'essayage · Installation rapide</p>
+        <h2 id="how-title">Bienvenidos a nuestra boutique.</h2>
+        <p class="lead quick-intro">Aquí vestimos el EMS sin complicaciones. Para estrenar la colección, solo tienes que seguir estos tres pasos. Sin conocimientos técnicos y sin perderte por los pasillos de la Maison.</p>
+        <div class="quick-steps">
+          <div class="quick-step">
+            <span class="step-number">01.</span>
+            <h3>Instala Stylus</h3>
+            <p>Elige <strong>el navegador en el que utilizas el EMS</strong>. Pulsa su enlace y añade la extensión.</p>
+            <div class="store-links">
+              <a href="https://chromewebstore.google.com/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne" target="_blank" rel="noopener noreferrer">Chrome ↗</a>
+              <a href="https://addons.mozilla.org/es-ES/firefox/addon/styl-us/" target="_blank" rel="noopener noreferrer">Firefox ↗</a>
+            </div>
+          </div>
+          <div class="quick-step quick-step-accent">
+            <span class="step-number">02.</span>
+            <h3>Prueba nuestra colección</h3>
+            <p>Pulsa el botón. Se abrirá una nueva pestaña de Stylus con la colección <strong>EMS Prêt-à-Porter</strong>.</p>
+            <a class="btn btn-wine" href="https://github.com/ElPuig/EMS-Pret-a-Porter/raw/refs/heads/main/ems.user.css" target="_blank" rel="noopener noreferrer">Entra al probador ↗</a>
+          </div>
+          <div class="quick-step">
+            <span class="step-number">03.</span>
+            <h3>Pulsa «Instalar estilo»</h3>
+            <p>Pulsa <strong>«Instalar estilo»</strong>  en la nueva pestaña. Después, pasea por el EMS vestido de gala.</p>
+            
+          </div>
+        </div>
+        <p class="note"><strong>Nota del atelier:</strong> Nuestra Maison no participa en guerras de navegadores. Viste a todos sus clientes, independientemente de sus credos o preferencias personales.</p>
+      </div>
+    </section>
+  
+    <section class="section shell manifesto" id="maison" aria-labelledby="maison-title">
+      <div>
+        <p class="section-label">02 / La philosophie</p>
+        <h2 id="maison-title">La elegancia ha llegado al EMS.</h2>
+        <div class="principles">
+          <div class="principle"><b>Identidad</b><span>Granate institucional, sin complejos.</span></div>
+          <div class="principle"><b>Claridad</b><span>Jerarquía visual y espacio bien aprovechado.</span></div>
+          <div class="principle"><b>Respeto</b><span>Sin modificar datos, procesos ni funcionalidades.</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:25px; margin-top:80px">Un desfile que no podía esperar más.</h3>
+        <p>Mientras el equipo EMS sigue ocupado con asuntos tan poco glamurosos como desarrollar y mantener la aplicación, nuestra Maison ha decidido encargarse del vestuario.</p>
+        <blockquote>«Si la montaña no va a Mahoma, <br> Mahoma va a la montaña»</blockquote>
+        <p><strong>Leitmotiv:</strong> Si algo funciona no lo toques. Pero si es feo... hablamos.</p>
+        
+      </div>
+
+      
+    </section>
+    <section class="shell" style="padding-bottom: 20px;">
+     <p style="text-align: center; font-size: 24px; margin-bottom: 80px;"><i>La révolution sera élégante. Et légèrement impertinente. 🥂</i></p> 
+      <p class="note" style="font-size: 20px;"><strong>PD:</strong> La skin puede desactivarse y activarse en cualquier momento desde el icono de la extension. <b>Bone appetit!</b></p>
+    </section>
+  </main>
+  <footer><div class="shell footer-line"><div><div class="footer-title">EMS Prêt-à-Porter</div><p>Projet développé pour celles et ceux qui considèrent que l'utile et l'esthétique ne sont pas incompatibles.</p></div><p><a href="https://github.com/ElPuig/EMS-Pret-a-Porter" target="_blank" rel="noopener noreferrer">L’atelier sur GitHub ↗</a></p></div></footer>
+</body>
+</html>
